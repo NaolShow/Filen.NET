@@ -1,21 +1,19 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace Filen.API {
+namespace Filen.API;
+
+/// <summary>
+/// Represents received data from the <see cref="FilenAPI.DirPresentRoute"/>
+/// </summary>
+public struct DirPresentData {
 
     /// <summary>
-    /// Represents received data from the <see cref="FilenAPI.DirPresentRoute"/>
+    /// Determines if the folder exists (even if this value is false, a file with the same <see cref="DirPresentRequest.UUID"/> can exist!)
     /// </summary>
-    public struct DirPresentData {
-
-        /// <summary>
-        /// Determines if the folder exists (even if this value is false, a file with the same <see cref="DirPresentRequest.UUID"/> can exist!)
-        /// </summary>
-        [JsonPropertyName("present")] public bool IsPresent { get; set; }
-        /// <summary>
-        /// Determines if the folder exists and is in the trash
-        /// </summary>
-        [JsonPropertyName("trash")] public bool IsTrashed { get; set; }
-
-    }
+    [JsonPropertyName("present")] public bool IsPresent { get; set; }
+    /// <summary>
+    /// Determines if the folder exists and is in the trash
+    /// </summary>
+    [JsonPropertyName("trash")] public bool IsTrashed { get; set; }
 
 }

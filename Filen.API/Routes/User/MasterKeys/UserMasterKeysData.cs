@@ -1,15 +1,13 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace Filen.API {
+namespace Filen.API;
 
-    /// <summary>
-    /// Represents received data from the <see cref="FilenAPI.UserMasterKeysRoute"/>
-    /// </summary>
-    public struct UserMasterKeysData {
+/// <summary>
+/// Represents received data from the <see cref="FilenAPI.UserMasterKeysRoute"/>
+/// </summary>
+public struct UserMasterKeysData {
 
-        /// <inheritdoc cref="LoginData.EncryptedMasterKeys"/>
-        [JsonPropertyName("keys")] public string EncryptedMasterKeys { get; set; }
-
-    }
+    /// <inheritdoc cref="LoginData.EncryptedMasterKeys"/>
+    [JsonPropertyName("keys")] public string EncryptedMasterKeys { get; set; }
 
 }
