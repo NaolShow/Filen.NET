@@ -30,8 +30,7 @@ namespace Filen.API {
                 throw new NotSupportedException($"Authentication version '{authInfoData.AuthenticationVersion}' isn't supported at the moment");
 
             // Derive the user's password with the auth info salt
-            using var pbkdf2 = new Rfc2898DeriveBytes(Encoding.UTF8.GetBytes(password), Encoding.UTF8.GetBytes(authInfoData.Salt), 200_000, HashAlgorithmName.SHA512);
-            byte[] derivedBytes = pbkdf2.GetBytes(64);
+            byte[] derivedBytes = Rfc2898DeriveBytes.Pbkdf2(Encoding.UTF8.GetBytes(password), Encoding.UTF8.GetBytes(authInfoData.Salt), 200_000, HashAlgorithmName.SHA512, 64);
 
             // Split the derived bytes to get the master and authentication keys
             byte[] masterKey = new byte[derivedBytes.Length / 2];

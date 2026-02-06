@@ -25,12 +25,12 @@ namespace Filen.API {
         /// </summary>
         /// <param name="authInfoData">User's <see cref="AuthInfoData"/> acquired from <see cref="FilenAPI.GetAuthInfo(AuthInfoRequest)"/></param>
         /// <param name="derivedKeys">User's <see cref="DerivedKeys"/> acquired from <see cref="DerivedKeys.Derive(string, AuthInfoData)"/></param>
-        /// <param name="twoFactorCode">User's two factor code acquired from it's two factor app or "XXXXXX" if not configured</param>
-        public LoginRequest(AuthInfoData authInfoData, DerivedKeys derivedKeys, string twoFactorCode = "XXXXXX") {
+        /// <param name="twoFactorCode">User's two factor code acquired from it's two factor app or null if not configured</param>
+        public LoginRequest(AuthInfoData authInfoData, DerivedKeys derivedKeys, string? twoFactorCode = null) {
             Email = authInfoData.Email;
             AuthenticationVersion = authInfoData.AuthenticationVersion;
             AuthenticationKey = derivedKeys.AuthenticationKey;
-            TwoFactorCode = twoFactorCode;
+            TwoFactorCode = twoFactorCode ?? "XXXXXX";
         }
 
     }

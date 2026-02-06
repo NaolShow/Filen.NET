@@ -30,6 +30,7 @@ namespace Filen {
         /// Logins to <see href="https://filen.io"/> by asking credentials with the <see cref="OnRequireCredential"/> or using the <see cref="SessionData"/>
         /// </summary>
         /// <exception cref="ArgumentNullException">Thrown when the email, password or two factor code is null (from <see cref="OnRequireCredential"/>)</exception>
+        /// <exception cref="InvalidDataException">Thrown when we couldn't initiate a proper login for external reasons (network...)</exception>
         /// <exception cref="UnauthorizedAccessException">Thrown when https://filen.io refuses to let us login for an unknown reason</exception>
         public async Task Login() {
 
@@ -69,6 +70,7 @@ namespace Filen {
             // Get the auth info data and derive the password according to the salt
             // => This call should never fail
             AuthInfoResponse authInfoResponse = await FilenAPI.GetAuthInfo(new AuthInfoRequest(email));
+            AuthInfoData authInfoData = authInfoResponse.Data ?? throw new InvalidDataException();
             DerivedKeys derivedKeys = DerivedKeys.Derive(password, authInfoResponse.Data.Value);
 
             // Keep trying to login as long as the 2FA code is wrong (so start at the beginning with no two factor code)

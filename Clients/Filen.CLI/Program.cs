@@ -18,7 +18,7 @@ namespace Filen.CLI {
         private static string Ask(string message) {
             Console.WriteLine(message);
             Console.Write("> ");
-            return Console.ReadLine();
+            return Console.ReadLine() ?? string.Empty;
         }
 
         static void Main(string[] args) {
@@ -34,8 +34,6 @@ namespace Filen.CLI {
 
             // Wait for the program to finish
             MainAsync().GetAwaiter().GetResult();
-            Console.ReadLine();
-
         }
 
         private static async Task MainAsync() {

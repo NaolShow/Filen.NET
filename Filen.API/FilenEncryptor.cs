@@ -56,8 +56,7 @@ namespace Filen.API {
             else Encoding.UTF8.GetBytes(key, 0, KeySize, Key, 0);
 
             // Initialize the AesGCM algorithm
-            aesGcm = new AesGcm(Key);
-
+            aesGcm = new AesGcm(Key, TagSize);
         }
 
         /// <summary>

@@ -35,7 +35,7 @@ namespace Filen.API {
             // Derive the master key and initialize the aes gcm instance
             byte[] masterKeyBytes = Encoding.UTF8.GetBytes(masterKey);
             byte[] encryptionKeyBytes = Rfc2898DeriveBytes.Pbkdf2(masterKeyBytes, masterKeyBytes, 1, HashAlgorithmName.SHA512, 32);
-            using AesGcm aesGcm = new AesGcm(encryptionKeyBytes);
+            using AesGcm aesGcm = new AesGcm(encryptionKeyBytes, FilenEncryptor.TagSize);
 
             // Generate a cryptographically secure IV and Tag
             char[] ivChars = new char[12];
@@ -74,7 +74,7 @@ namespace Filen.API {
                 // Derive the master key that is used as the decryption key
                 byte[] masterKeyBytes = Encoding.UTF8.GetBytes(masterKeys[i]);
                 byte[] decryptionKeyBytes = Rfc2898DeriveBytes.Pbkdf2(masterKeyBytes, masterKeyBytes, 1, HashAlgorithmName.SHA512, 32);
-                using AesGcm aesGcm = new AesGcm(decryptionKeyBytes);
+                using AesGcm aesGcm = new AesGcm(decryptionKeyBytes, FilenEncryptor.TagSize);
 
                 // TODO: Metadata version and decrypt accordingly
 
