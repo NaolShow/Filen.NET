@@ -15,7 +15,7 @@ namespace Filen.API {
         /// <param name="request"><see cref="LoginRequest"/> that is sent to the API</param>
         /// <returns>Fetched <see cref="LoginResponse"/> from Filen</returns>
         public async Task<LoginResponse> Login(LoginRequest request) {
-            LoginResponse loginResponse = await (await HttpClient.PostAsJsonAsync(LoginRoute, request)).Content.ReadFromJsonAsync<LoginResponse>();
+            LoginResponse loginResponse = await (await HttpClient.PostAsJsonAsync(LoginRoute, request, JsonContext.Default.LoginRequest)).Content.ReadFromJsonAsync(JsonContext.Default.LoginResponse);
 
             // If we logged-in successfully then set the authorization header to the api key
             if (loginResponse.Status)

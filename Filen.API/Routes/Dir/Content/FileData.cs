@@ -1,5 +1,4 @@
-﻿using System.Text.Json;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace Filen.API {
 
@@ -62,8 +61,6 @@ namespace Filen.API {
         /// </summary>
         [JsonPropertyName("favorited")] public int Favorited { get; set; }
 
-        public override string ToString() => JsonSerializer.Serialize(this);
-
     }
 
     /// <summary>
@@ -94,8 +91,6 @@ namespace Filen.API {
         /// (Use <see cref="DateTimeOffset.FromUnixTimeMilliseconds(long)"/> to get the actual date)
         /// </summary>
         [JsonPropertyName("lastModified")] public long LastModified { get; set; }
-
-        public override string ToString() => JsonSerializer.Serialize(this);
 
     }
 

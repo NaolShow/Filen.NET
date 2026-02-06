@@ -1,5 +1,4 @@
-﻿using System.Text.Json;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace Filen.API {
 
@@ -26,8 +25,6 @@ namespace Filen.API {
             UUID = uuid;
             Color = color;
         }
-
-        public override string ToString() => JsonSerializer.Serialize(this);
 
     }
 

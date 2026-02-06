@@ -1,5 +1,4 @@
-﻿using System.Text.Json;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace Filen.API {
 
@@ -13,8 +12,6 @@ namespace Filen.API {
         /// If a folder in the same place and with the same name already exists, then this <see cref="UUID"/> will reflect the remote one
         /// </summary>
         [JsonPropertyName("uuid")] public string UUID { get; set; }
-
-        public override string ToString() => JsonSerializer.Serialize(this);
 
     }
 

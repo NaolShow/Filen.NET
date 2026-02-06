@@ -14,7 +14,7 @@ namespace Filen.API {
         /// </summary>
         /// <returns>Fetched <see cref="DirPresentData"/></returns>
         public async Task<DirPresentResponse> DirPresent(DirPresentRequest request)
-            => await (await HttpClient.PostAsJsonAsync(DirPresentRoute, request)).Content.ReadFromJsonAsync<DirPresentResponse>();
+            => await (await HttpClient.PostAsJsonAsync(DirPresentRoute, request, JsonContext.Default.DirPresentRequest)).Content.ReadFromJsonAsync(JsonContext.Default.DirPresentResponse);
 
     }
 

@@ -1,5 +1,4 @@
-﻿using System.Text.Json;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace Filen.API {
 
@@ -28,8 +27,7 @@ namespace Filen.API {
         /// <summary>
         /// Determines if the user is premium or not (has already bought any plan or is a free account)<br/>
         /// </summary>
-        [JsonConverter(typeof(JsonBinaryConverter))]
-        [JsonPropertyName("isPremium")] public bool IsPremium { get; set; }
+        [JsonPropertyName("isPremium")] public byte IsPremium { get; set; }
 
         /// <summary>
         /// Represents the maximum available space in the user's storage (in bytes) 
@@ -39,8 +37,6 @@ namespace Filen.API {
         /// Represents the used space in the user's storage (in bytes)
         /// </summary>
         [JsonPropertyName("storageUsed")] public long UsedStorage { get; set; }
-
-        public override string ToString() => JsonSerializer.Serialize(this);
 
     }
 

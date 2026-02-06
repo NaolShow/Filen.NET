@@ -14,11 +14,10 @@ namespace Filen.API {
         /// </summary>
         /// <returns>Fetched <see cref="UserMasterKeysData"/></returns>
         public async Task<UserMasterKeysResponse> GetMasterKeys()
-            => await (await HttpClient.PostAsJsonAsync(UserMasterKeysRoute, new {
-                // In theory we should send the user's encrypted master keys here, but it works without it and the web drive client
-                // Doesn't even send the correct encrypted master keys, so let's just send some random data for now
-                masterKeys = "x"
-            })).Content.ReadFromJsonAsync<UserMasterKeysResponse>();
+            => await (await HttpClient.PostAsJsonAsync(UserMasterKeysRoute,
+            // In theory we should send the user's encrypted master keys here, but it works without it and the web drive client
+            // Doesn't even send the correct encrypted master keys, so let's just send some random data for now
+            new UserMasterKeysRequest("x"), JsonContext.Default.UserMasterKeysRequest)).Content.ReadFromJsonAsync(JsonContext.Default.UserMasterKeysResponse);
 
     }
 

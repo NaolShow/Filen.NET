@@ -14,7 +14,7 @@ namespace Filen.API {
         /// </summary>
         /// <returns>Fetched <see cref="DirTrashResponse"/></returns>
         public async Task<DirTrashResponse> DirTrash(DirTrashRequest request)
-            => await (await HttpClient.PostAsJsonAsync(DirTrashRoute, request)).Content.ReadFromJsonAsync<DirTrashResponse>();
+            => await (await HttpClient.PostAsJsonAsync(DirTrashRoute, request, JsonContext.Default.DirTrashRequest)).Content.ReadFromJsonAsync(JsonContext.Default.DirTrashResponse);
 
     }
 

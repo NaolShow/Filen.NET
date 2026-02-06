@@ -1,6 +1,5 @@
 ﻿using System.Security.Cryptography;
 using System.Text;
-using System.Text.Json;
 
 namespace Filen.API {
 
@@ -18,8 +17,6 @@ namespace Filen.API {
         /// User's authentication key that is required to login and acquire our API key
         /// </summary>
         public string AuthenticationKey { get; set; }
-
-        public override string ToString() => JsonSerializer.Serialize(this);
 
         /// <summary>
         /// Derives the user's <paramref name="password"/> with the <see cref="AuthInfoData.Salt"/>

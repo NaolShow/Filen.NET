@@ -1,5 +1,4 @@
-﻿using System.Text.Json;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace Filen.API {
 
@@ -18,8 +17,6 @@ namespace Filen.API {
         /// </summary>
         /// <param name="email">User's email address that has been used to create his account</param>
         public AuthInfoRequest(string email) => Email = email;
-
-        public override string ToString() => JsonSerializer.Serialize(this);
 
     }
 

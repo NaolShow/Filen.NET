@@ -14,7 +14,7 @@ namespace Filen.API {
         /// </summary>
         /// <returns>Fetched <see cref="DirRenameResponse"/></returns>
         public async Task<DirRenameResponse> DirRename(DirRenameRequest request)
-            => await (await HttpClient.PostAsJsonAsync(DirRenameRoute, request)).Content.ReadFromJsonAsync<DirRenameResponse>();
+            => await (await HttpClient.PostAsJsonAsync(DirRenameRoute, request, JsonContext.Default.DirRenameRequest)).Content.ReadFromJsonAsync(JsonContext.Default.DirRenameResponse);
 
     }
 

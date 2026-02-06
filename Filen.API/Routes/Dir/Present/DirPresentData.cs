@@ -1,5 +1,4 @@
-﻿using System.Text.Json;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace Filen.API {
 
@@ -16,8 +15,6 @@ namespace Filen.API {
         /// Determines if the folder exists and is in the trash
         /// </summary>
         [JsonPropertyName("trash")] public bool IsTrashed { get; set; }
-
-        public override string ToString() => JsonSerializer.Serialize(this);
 
     }
 

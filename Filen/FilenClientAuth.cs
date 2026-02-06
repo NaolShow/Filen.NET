@@ -41,7 +41,7 @@ namespace Filen {
 
                     // Deserialize the session data and set the underlying API key
                     // TODO: Maybe add an abstraction layer to let people do whatever they want for the session storage
-                    sessionData = JsonSerializer.Deserialize<SessionData>(File.ReadAllText(sessionPath));
+                    sessionData = JsonSerializer.Deserialize(File.ReadAllText(sessionPath), JsonContext.Default.SessionData);
                     FilenAPI.SetApiKey(sessionData.Value.ApiKey);
 
                     // If the master keys has been fetched (mean that we have the right API key)
@@ -91,9 +91,7 @@ namespace Filen {
             masterKeys = FilenHelper.DecryptMasterKeys(loginResponse.Data.Value.EncryptedMasterKeys, sessionData.Value.MasterKey);
 
             // If we should store the session data then store it
-            if (sessionPath != null) File.WriteAllText(sessionPath, JsonSerializer.Serialize(sessionData, new JsonSerializerOptions() {
-                WriteIndented = true
-            }));
+            if (sessionPath != null) File.WriteAllText(sessionPath, JsonSerializer.Serialize(sessionData, JsonContext.Default.SessionData));
 
         }
 

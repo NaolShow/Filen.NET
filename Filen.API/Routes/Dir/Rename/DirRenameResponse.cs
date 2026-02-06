@@ -1,5 +1,4 @@
-﻿using System.Text.Json;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace Filen.API {
 
@@ -24,8 +23,6 @@ namespace Filen.API {
         /// Represents the message associated with the <see cref="Code"/>
         /// </summary>
         [JsonPropertyName("message")] public string Message { get; set; }
-
-        public override string ToString() => JsonSerializer.Serialize(this);
 
     }
 

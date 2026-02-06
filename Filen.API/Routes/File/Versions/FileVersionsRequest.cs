@@ -1,5 +1,4 @@
-﻿using System.Text.Json;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace Filen.API {
 
@@ -18,8 +17,6 @@ namespace Filen.API {
         /// </summary>
         /// <param name="uuid">File UUID that will get fetched</param>
         public FileVersionsRequest(string uuid) => UUID = uuid;
-
-        public override string ToString() => JsonSerializer.Serialize(this);
 
     }
 

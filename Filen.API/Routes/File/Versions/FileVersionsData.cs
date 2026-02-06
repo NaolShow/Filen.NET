@@ -1,5 +1,4 @@
-﻿using System.Text.Json;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace Filen.API {
 
@@ -15,8 +14,6 @@ namespace Filen.API {
         /// You might want to use <see cref="FileMetadata.Size"/> instead
         /// </summary>
         [JsonPropertyName("versions")] public FileData[] Versions { get; set; }
-
-        public override string ToString() => JsonSerializer.Serialize(this);
 
     }
 

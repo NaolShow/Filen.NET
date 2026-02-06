@@ -14,7 +14,7 @@ namespace Filen.API {
         /// </summary>
         /// <returns>Fetched <see cref="DirColorResponse"/></returns>
         public async Task<DirColorResponse> SetDirColor(DirColorRequest request)
-            => await (await HttpClient.PostAsJsonAsync(DirColorRoute, request)).Content.ReadFromJsonAsync<DirColorResponse>();
+            => await (await HttpClient.PostAsJsonAsync(DirColorRoute, request, JsonContext.Default.DirColorRequest)).Content.ReadFromJsonAsync(JsonContext.Default.DirColorResponse);
 
     }
 

@@ -1,5 +1,4 @@
 ﻿using System.Diagnostics.CodeAnalysis;
-using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace Filen.API {
@@ -31,8 +30,6 @@ namespace Filen.API {
         /// (Only available when <see cref="Status"/> is true)
         /// </summary>
         [JsonPropertyName("data")] public FileVersionsData? Data { get; set; }
-
-        public override string ToString() => JsonSerializer.Serialize(this);
 
     }
 

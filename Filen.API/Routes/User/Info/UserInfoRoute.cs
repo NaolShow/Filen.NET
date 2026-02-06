@@ -13,7 +13,7 @@ namespace Filen.API {
         /// Fetches <see cref="UserInfoData"/> of the account that contains various informations
         /// </summary>
         /// <returns>Fetched <see cref="UserInfoData"/></returns>
-        public async Task<UserInfoResponse> GetUserInfo() => await (await HttpClient.GetAsync(UserInfoRoute)).Content.ReadFromJsonAsync<UserInfoResponse>();
+        public async Task<UserInfoResponse> GetUserInfo() => await (await HttpClient.GetAsync(UserInfoRoute)).Content.ReadFromJsonAsync(JsonContext.Default.UserInfoResponse);
 
     }
 

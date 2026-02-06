@@ -1,5 +1,4 @@
-﻿using System.Text.Json;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace Filen.API {
 
@@ -26,8 +25,6 @@ namespace Filen.API {
         /// Represents the folder's parent UUID
         /// </summary>
         [JsonPropertyName("parent")] public string Parent { get; set; }
-
-        public override string ToString() => JsonSerializer.Serialize(this);
 
     }
 

@@ -1,5 +1,4 @@
-﻿using System.Text.Json;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace Filen.API {
 
@@ -46,8 +45,6 @@ namespace Filen.API {
         /// </summary>
         [JsonPropertyName("favorited")] public int Favorited { get; set; }
 
-        public override string ToString() => JsonSerializer.Serialize(this);
-
     }
 
     /// <summary>
@@ -59,8 +56,6 @@ namespace Filen.API {
         /// Represents the name of the folder
         /// </summary>
         [JsonPropertyName("name")] public string Name { get; set; }
-
-        public override string ToString() => JsonSerializer.Serialize(this);
 
     }
 

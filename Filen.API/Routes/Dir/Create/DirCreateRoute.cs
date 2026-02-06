@@ -14,7 +14,7 @@ namespace Filen.API {
         /// </summary>
         /// <returns>Fetched <see cref="DirCreateData"/></returns>
         public async Task<DirCreateResponse> DirCreate(DirCreateRequest request)
-            => await (await HttpClient.PostAsJsonAsync(DirCreateRoute, request)).Content.ReadFromJsonAsync<DirCreateResponse>();
+            => await (await HttpClient.PostAsJsonAsync(DirCreateRoute, request, JsonContext.Default.DirCreateRequest)).Content.ReadFromJsonAsync(JsonContext.Default.DirCreateResponse);
 
     }
 

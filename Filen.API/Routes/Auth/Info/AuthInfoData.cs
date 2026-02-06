@@ -1,5 +1,4 @@
-﻿using System.Text.Json;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace Filen.API {
 
@@ -20,8 +19,6 @@ namespace Filen.API {
         /// Represents the user's salt that will be used when derivating it's password
         /// </summary>
         [JsonPropertyName("salt")] public string Salt { get; set; }
-
-        public override string ToString() => JsonSerializer.Serialize(this);
 
     }
 

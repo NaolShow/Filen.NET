@@ -14,7 +14,7 @@ namespace Filen.API {
         /// </summary>
         /// <returns>Fetched <see cref="FileVersionsResponse"/></returns>
         public async Task<FileVersionsResponse> FileVersions(FileVersionsRequest request)
-            => await (await HttpClient.PostAsJsonAsync(FileVersionsRoute, request)).Content.ReadFromJsonAsync<FileVersionsResponse>();
+            => await (await HttpClient.PostAsJsonAsync(FileVersionsRoute, request, JsonContext.Default.FileVersionsRequest)).Content.ReadFromJsonAsync(JsonContext.Default.FileVersionsResponse);
 
     }
 

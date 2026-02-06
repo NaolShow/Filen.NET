@@ -1,5 +1,4 @@
-﻿using System.Text.Json;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace Filen.API {
 
@@ -10,8 +9,6 @@ namespace Filen.API {
 
         /// <inheritdoc cref="LoginData.EncryptedMasterKeys"/>
         [JsonPropertyName("keys")] public string EncryptedMasterKeys { get; set; }
-
-        public override string ToString() => JsonSerializer.Serialize(this);
 
     }
 

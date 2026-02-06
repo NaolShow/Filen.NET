@@ -5,7 +5,7 @@ namespace Filen.API {
     /// <summary>
     /// Enumeration of every possible colors for the folders
     /// </summary>
-    [JsonConverter(typeof(JsonLowerCaseEnumConverter<DirColor>))]
+    // TODO: Fix this
     public enum DirColor {
 
         /// <summary>

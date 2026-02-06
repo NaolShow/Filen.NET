@@ -16,7 +16,7 @@ namespace Filen.API {
         /// <param name="request"><see cref="AuthInfoRequest"/> that is sent to the API</param>
         /// <returns>Fetched <see cref="AuthInfoResponse"/></returns>
         public async Task<AuthInfoResponse> GetAuthInfo(AuthInfoRequest request)
-            => await (await HttpClient.PostAsJsonAsync(AuthInfoRoute, request)).Content.ReadFromJsonAsync<AuthInfoResponse>();
+            => await (await HttpClient.PostAsJsonAsync(AuthInfoRoute, request, JsonContext.Default.AuthInfoRequest)).Content.ReadFromJsonAsync(JsonContext.Default.AuthInfoResponse);
 
     }
 

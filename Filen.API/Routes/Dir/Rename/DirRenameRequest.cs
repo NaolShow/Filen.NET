@@ -1,5 +1,4 @@
-﻿using System.Text.Json;
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace Filen.API {
 
@@ -21,8 +20,6 @@ namespace Filen.API {
         /// Represents the folder's new hashed name encoded in hex (hashed lowercase name with SHA512 and result hashed with SHA1)
         /// </summary>
         [JsonPropertyName("nameHashed")] public string HashedName { get; set; }
-
-        public override string ToString() => JsonSerializer.Serialize(this);
 
     }
 

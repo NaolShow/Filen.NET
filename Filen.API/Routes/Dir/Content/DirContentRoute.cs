@@ -14,7 +14,7 @@ namespace Filen.API {
         /// </summary>
         /// <returns>Fetched <see cref="DirContentData"/></returns>
         public async Task<DirContentResponse> GetDirContent(DirContentRequest request)
-            => await (await HttpClient.PostAsJsonAsync(DirContentRoute, request)).Content.ReadFromJsonAsync<DirContentResponse>();
+            => await (await HttpClient.PostAsJsonAsync(DirContentRoute, request, JsonContext.Default.DirContentRequest)).Content.ReadFromJsonAsync(JsonContext.Default.DirContentResponse);
 
     }
 
